@@ -36,7 +36,7 @@
         Edit Course
     </a>
 
-    <a href="{{ route('courses.index') }}">
+    <a href="{{ route('courses.index') }}" class="btn">
         Back to Courses
     </a>
 

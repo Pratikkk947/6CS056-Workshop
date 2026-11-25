@@ -44,7 +44,7 @@
         Edit Student
     </a>
 
-    <a href="{{ route('students.index') }}">
+    <a href="{{ route('students.index') }}" class="btn">
         Back to Students
     </a>
 

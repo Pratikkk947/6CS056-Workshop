@@ -12,7 +12,7 @@
             Create Course
         </button>
 
-        <a href="{{ route('courses.index') }}">
+        <a href="{{ route('courses.index') }}" class="btn">
             Cancel
         </a>
     </form>

@@ -13,7 +13,7 @@
             Create Student
         </button>
 
-        <a href="{{ route('students.index') }}">
+        <a href="{{ route('students.index') }}" class="btn">
             Cancel
         </a>
 
