@@ -1,17 +1,23 @@
-
 <?php
 
+use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\StudentController;
 use Illuminate\Support\Facades\Route;
 
-// Home
 Route::get('/', function () {
     return view('welcome');
 });
 
-// Student CRUD
-Route::resource('students', StudentController::class);
+Route::middleware('guest')->group(function () {
+    Route::get('/register', [AuthController::class, 'showRegister']);
+    Route::post('/register', [AuthController::class, 'register']);
+    Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+    Route::post('/login', [AuthController::class, 'login']);
+});
 
-// Course CRUD
-Route::resource('courses', CourseController::class);
+Route::middleware('auth')->group(function () {
+    Route::post('/logout', [AuthController::class, 'logout']);
+    Route::resource('students', StudentController::class);
+    Route::resource('courses', CourseController::class);
+});
